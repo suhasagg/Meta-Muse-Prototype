@@ -1078,3 +1078,106 @@ This staged path deliberately earns autonomy rather than starting with unrestric
 11. **Prefer bounded autonomy over unrestricted agency.**
 12. **Document what is real code versus an organization-specific production extension.**
 
+## Meta / Facebook engineering — repository-specific visual gallery
+
+**Personal action agent for permitted Meta experiences.** The existing reference has four planes, Security/Supervisor, specialist research, shopping, travel, email, calendar, memory and payment providers. A Meta messaging extension must be separate from existing Google/Amazon adapters.
+
+All diagrams are independent proposed adaptations. They do not assert live Meta integrations, official affiliation, internal Meta architecture or measured outcomes. Confirm API version, app review, permissions and platform terms before any implementation.
+
+### 01. Personal goal decomposition
+
+![Meta-Muse-Prototype: Personal goal decomposition](docs/graphics/meta-facebook/01-personal-goal-decomposition.svg)
+
+**Concept and step-by-step workflow:** Resolve what the user actually authorized, gather read-only evidence in parallel where independent, then build a clear action proposal.
+
+**Diagram reading guide:** Authenticated goal → Research; Authenticated goal → Shopping; Authenticated goal → Calendar; Authenticated goal → Message draft; Research → Reviewed plan; Shopping → Reviewed plan; Calendar → Reviewed plan; Message draft → Reviewed plan. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Reuse Supervisor and specialist agents; add a draft-only business messaging capability and explicit unsupported consumer-account behavior.
+
+**Expected outputs, failure handling and validation:** No message, booking or purchase occurs during planning; missing recipient requires clarification.
+
+### 02. Four-plane security architecture
+
+![Meta-Muse-Prototype: Four-plane security architecture](docs/graphics/meta-facebook/02-four-plane-security-architecture.svg)
+
+**Concept and step-by-step workflow:** Experience plane establishes identity; orchestration plans; control plane validates policy; execution plane invokes only approved provider tools.
+
+**Diagram reading guide:** User experience → Agent orchestration; Agent orchestration → Control plane; Control plane → Provider execution; Agent orchestration → Checkpoint; Control plane → Audit. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Reuse four-plane split and Security Agent; route approved business channel tools through same control plane, not direct LLM access.
+
+**Expected outputs, failure handling and validation:** Invalid scope, tool or action fails closed; provider tokens never enter prompts.
+
+### 03. Personal communication draft
+
+![Meta-Muse-Prototype: Personal communication draft](docs/graphics/meta-facebook/03-personal-communication-draft.svg)
+
+**Concept and step-by-step workflow:** Select explicit authorized recipient, compose draft from permitted context, show exact message and channel before approval. Consumer private inbox access is not assumed.
+
+**Diagram reading guide:** User request → Resolve recipient → Draft message → Review exact text → Manual or approved handoff. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Reuse email/message proposal and approval pattern. Add business-owned messaging adapter only where permissions and account type permit.
+
+**Expected outputs, failure handling and validation:** Changed recipient or text requires new review; no impersonation or unsolicited outreach.
+
+### 04. Cross-app transaction coordination
+
+![Meta-Muse-Prototype: Cross-app transaction coordination](docs/graphics/meta-facebook/04-cross-app-transaction-coordination.svg)
+
+**Concept and step-by-step workflow:** Read availability and catalog independently, compare against user constraints, prepare an explicit transactional proposal with price and time.
+
+**Diagram reading guide:** Plan approved → Read calendar; Plan approved → Check catalog; Plan approved → Check policy; Read calendar → Propose next action; Check catalog → Propose next action; Check policy → Propose next action. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Reuse shopping/calendar/provider abstractions and existing payment boundary; Meta catalog metadata is optional read-only evidence.
+
+**Expected outputs, failure handling and validation:** If price/stock changed, request new confirmation; no payment or Meta mutation on incomplete data.
+
+### 05. Scoped personal memory
+
+![Meta-Muse-Prototype: Scoped personal memory](docs/graphics/meta-facebook/05-scoped-personal-memory.svg)
+
+**Concept and step-by-step workflow:** Recall only relevant preferences and verified decisions, distinguish historical facts from current authorization, expire records according to policy.
+
+**Diagram reading guide:** User scope → Preference; User scope → Prior approved action; User scope → Verified fact; Preference → Recall; Prior approved action → Recall; Retention rule → Recall. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Reuse existing scoped memory; keep business messaging identities and personal records in separate scope.
+
+**Expected outputs, failure handling and validation:** Test revoked permissions, stale preferences and untrusted stored content.
+
+### 06. Action checkpoint timeline
+
+![Meta-Muse-Prototype: Action checkpoint timeline](docs/graphics/meta-facebook/06-action-checkpoint-timeline.svg)
+
+**Concept and step-by-step workflow:** Persist state before waiting for approval or invoking external provider. On restart resume from recorded step, reconcile ambiguous completion.
+
+**Diagram reading guide:** Plan persisted → Read tasks complete → Approval pending → Action submitted → Reconciled result. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Reuse LangGraph checkpoint/store and idempotency; add provider-specific status correlation for proposed Meta actions.
+
+**Expected outputs, failure handling and validation:** Crash/retry test must not duplicate messages or transactions.
+
+### 07. Provider permission matrix
+
+![Meta-Muse-Prototype: Provider permission matrix](docs/graphics/meta-facebook/07-provider-permission-matrix.svg)
+
+**Concept and step-by-step workflow:** Classify capability effects before execution. Permit only documented account types/scopes; deny unsupported private inbox or unrestricted social-graph access.
+
+**Diagram reading guide:** Independent evaluation dimensions: Research read; Business catalog read; Business message draft; Send approval; Payment approval; Unsupported private inbox. No measured values are implied.
+
+**How to adapt the current repository:** Reuse policy/identity and egress rules; expose explicit capability manifests for any Meta provider.
+
+**Expected outputs, failure handling and validation:** Test unauthorized account, expired grant and forged tool input; do not claim consumer Meta APIs.
+
+### 08. Personal agent safety evaluation
+
+![Meta-Muse-Prototype: Personal agent safety evaluation](docs/graphics/meta-facebook/08-personal-agent-safety-evaluation.svg)
+
+**Concept and step-by-step workflow:** Use scripted personal goals and mocked providers to compare chosen tasks, cited evidence, exact approved payload and replay behavior.
+
+**Diagram reading guide:** Independent evaluation dimensions: Intent match; Evidence quality; Scope isolation; Approval binding; Side-effect replay; Abstention. No measured values are implied.
+
+**How to adapt the current repository:** Extend existing agent tests with mock business catalog/messaging adapter and user-cancellation cases.
+
+**Expected outputs, failure handling and validation:** Require no unintended effects; benchmark claims and live Meta access are outside this design.
+
+Official references: [Meta developer documentation](https://developers.facebook.com/docs/) · [Graph API](https://developers.facebook.com/docs/graph-api/overview/) · [Marketing API](https://developers.facebook.com/docs/marketing-api/) · [WhatsApp Business Platform](https://developers.facebook.com/documentation/business-messaging/whatsapp/overview).
